@@ -1,0 +1,174 @@
+body {
+    margin: 0;
+    font-family: 'Luckiest Guy', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(to right top, #654ea3, #eaafc8); /* Candy-like gradient */
+    color: #fff;
+    overflow: hidden; /* Prevent scrolling on mobile */
+}
+
+.game-container {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    width: 95%; /* Responsive width */
+    max-width: 400px; /* Max width for desktop */
+    box-sizing: border-box;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+}
+
+.game-title {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #ffe600; /* Yellow candy color */
+    text-shadow: 3px 3px 0 #d19f00;
+}
+
+.score-board {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr); /* Standard Candy Crush grid */
+    grid-template-rows: repeat(8, 1fr);
+    width: 320px; /* 8 * 40px */
+    height: 320px; /* 8 * 40px */
+    margin: 0 auto 20px auto;
+    border: 5px solid #8e44ad; /* Purple border */
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.candy {
+    width: 40px; /* Size of each candy */
+    height: 40px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px; /* Slightly rounded corners */
+    cursor: pointer;
+    transition: transform 0.1s ease-out; /* Smooth hover effect */
+}
+
+.candy.selected {
+    transform: scale(1.1);
+    border: 2px solid #fff; /* Highlight selected candy */
+    box-shadow: 0 0 10px #fff;
+}
+
+/* Candy Images - Replace with your own candy images or use solid colors for now */
+.candy-0 { background-color: #ff5733; } /* Red */
+.candy-1 { background-color: #33ff57; } /* Green */
+.candy-2 { background-color: #3357ff; } /* Blue */
+.candy-3 { background-color: #ff33c7; } /* Pink */
+.candy-4 { background-color: #ffe600; } /* Yellow */
+.candy-5 { background-color: #8e44ad; } /* Purple */
+
+/* You can use actual candy images like this: */
+/* .candy-0 { background-image: url('images/red-candy.png'); } */
+/* Make sure to create an 'images' folder and put your candy images there */
+
+
+.message-area {
+    margin-top: 15px;
+    font-size: 1.1em;
+    color: #ffe600;
+    min-height: 30px;
+}
+
+.game-button {
+    background-color: #ff5733; /* Red button */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.2em;
+    cursor: pointer;
+    margin: 10px;
+    transition: background-color 0.3s ease;
+    font-family: 'Luckiest Guy', cursive;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.game-button:hover {
+    background-color: #e64a2c;
+    transform: translateY(-2px);
+}
+
+.game-button.hidden {
+    display: none;
+}
+
+.game-over-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    border-radius: 20px;
+}
+
+.game-over-screen.hidden {
+    display: none;
+}
+
+.game-over-title {
+    font-size: 3em;
+    color: #ff5733;
+    text-shadow: 4px 4px 0 #a52a00;
+    margin-bottom: 20px;
+}
+
+.final-score {
+    font-size: 1.8em;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+/* Media Queries for Mobile Responsiveness */
+@media (max-width: 480px) {
+    .game-title {
+        font-size: 2em;
+    }
+    .score-board {
+        font-size: 1em;
+    }
+    .grid-container {
+        width: 280px; /* Smaller grid for smaller screens */
+        height: 280px;
+        grid-template-columns: repeat(8, 1fr);
+        grid-template-rows: repeat(8, 1fr);
+    }
+    .candy {
+        width: 35px; /* Smaller candies */
+        height: 35px;
+    }
+    .game-button {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+    .game-over-title {
+        font-size: 2.5em;
+    }
+    .final-score {
+        font-size: 1.5em;
+    }
+}
